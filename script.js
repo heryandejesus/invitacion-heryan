@@ -1,30 +1,15 @@
 // ─────────────────────────────────────────
 //  CONFIGURACIÓN TELEGRAM
 // ─────────────────────────────────────────
-const TELEGRAM_TOKEN   = "8661148147:AAHoNB8-qYq7r1s876PMAhQKi6RwF6R5rgw";     
-const TELEGRAM_CHAT_ID = "8045235071";    
-
 async function notificarTelegram(nombre, opcion) {
-    const emojis = { si: "✅", talvez: "🤔", no: "❌" };
-    const textos = {
-        si:     `acaba de confirmar que va 🎉`,
-        talvez: `todavía no sabe si puede ir 🤔`,
-        no:     `no va a poder ir 😢`
-    };
-    const mensaje = `${emojis[opcion]} *${nombre}* ${textos[opcion]}`;
-
     try {
-        await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+        await fetch("/api/notify", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                chat_id: TELEGRAM_CHAT_ID,
-                text: mensaje,
-                parse_mode: "Markdown"
-            })
+            body: JSON.stringify({ nombre, opcion })
         });
     } catch (e) {
-        console.error("Error enviando Telegram:", e);
+        console.error("Error:", e);
     }
 }
 

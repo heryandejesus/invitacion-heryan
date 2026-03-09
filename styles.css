@@ -184,7 +184,7 @@ button:hover {
 .footer img {
     width: 18px;
     height: 18px;
-    filter: brightness(0) invert(1); /* Hace el icono blanco para que combine */
+    filter: brightness(0) invert(1); 
 }
 
 #name-wrapper {
